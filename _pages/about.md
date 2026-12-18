@@ -25,10 +25,10 @@ latest_posts:
 
 I'm a Computer Science and Data Science undergraduate at **Rutgers University**, with a minor in Mathematics, graduating in May 2027. I like building machine learning and software systems.
 
-My projects include [WandPoint](/projects/wandpoint/), which turns an iPhone into an air mouse for a Windows PC, [EchoTouch](/projects/echotouch/), a camera-free gesture-control system that uses a laptop's speaker and microphone as a sonar sensor, and [ScarletWatch](/projects/scarletwatch/), a self-hosted tool that alerts students when a closed Rutgers course section opens. You can find the details on the [projects page](/projects/) and in my [CV](/cv/).
+My projects include [WandPoint](/projects/wandpoint/), which turns an iPhone into an air mouse for a Windows PC, [EchoTouch](/projects/echotouch/), a camera-free gesture-control system that uses a laptop's speaker and microphone as a sonar sensor, and [ScarletWatch](/projects/scarletwatch/), a service on Azure that alerts students when a closed Rutgers course section opens. You can find the details on the [projects page](/projects/) and in my [CV](/cv/).
 
 ### Skills
 
-- **Languages:** Python, Java, C++, SQL, HTML/CSS, LaTeX, R
-- **ML & Data:** PyTorch, scikit-learn, NumPy, SciPy, Pandas, Matplotlib, Plotly, CNNs, Digital Signal Processing
-- **Software & Tools:** Spring Boot, React, Node.js, Streamlit, REST APIs, Git, pytest, VS Code, Postman, PostgreSQL, MySQL
+- **Languages:** Python, Java (object-oriented design), C++, SQL, R, HTML/CSS, LaTeX
+- **ML & Data:** PyTorch, scikit-learn, NumPy, SciPy, Pandas, Matplotlib, CNNs, Digital Signal Processing
+- **Backend, Cloud & Tools:** FastAPI, Spring Boot, REST APIs, Docker, Azure, GitHub Actions, Git, pytest, PostgreSQL, SQLite

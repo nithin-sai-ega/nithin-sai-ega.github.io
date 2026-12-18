@@ -20,43 +20,49 @@ cv:
         highlights:
           - "Expected May 2027"
           - "GPA: 4.0 / 4.0"
-          - "**Relevant Coursework:** Design & Analysis of Computer Algorithms, Artificial Intelligence, Deep Learning, Data Structures, Differential Equations"
+          - "**Relevant Coursework:** Data Structures, Design & Analysis of Computer Algorithms, Artificial Intelligence, Deep Learning, Principles of Database Management, Differential Equations"
 
     Projects:
-      - name: "WandPoint: iPhone Spatial Air Mouse"
-        url: https://github.com/nithin-sai-ega/WandPoint
-        summary: "Python, PyTorch, ONNX Runtime, aiohttp/WebSockets, JavaScript"
-        highlights:
-          - "Built a spatial air mouse that turns an iPhone into a pointer for a Windows PC with no app install, streaming motion sensors at 60 Hz from a Safari web page over a TLS-secured WebSocket."
-          - "Trained a PyTorch temporal convolutional network that cleans gyro readings and damps click recoil, cutting angular-rate error from 5.34 to **1.25 °/s** and recoil error from 10.16 to **0.72 °/s**; exported to ONNX for about 0.08 ms inference."
-          - "Added background fine-tuning on everyday use that only swaps in a new model when it beats the current one on held-out data, plus a gesture clutch, 9-point calibration, a live diagnostics HUD, and 102 automated tests."
-
       - name: "EchoTouch: Touchless Gesture Control via Acoustic Doppler"
         url: https://github.com/nithin-sai-ega/EchoTouch
         summary: "Python, PyTorch, NumPy/SciPy, Digital Signal Processing, Streamlit"
         highlights:
           - "Built a camera-free gesture recognition system that turns a laptop's built-in speaker and microphone into a sonar sensor, detecting hand motion from Doppler shifts in a near-ultrasonic (17–21 kHz) tone."
-          - "Designed a real-time DSP pipeline (STFT, carrier-band cropping, static background subtraction, normalization) feeding a custom PyTorch CNN, reaching **96% accuracy** on a held-out recording session across 4 gesture classes."
-          - "Prevented data leakage with session-level train/validation splits; added class-balanced sampling, Doppler-safe augmentation, and early stopping."
-          - "Engineered a low-latency multithreaded audio engine with a thread-safe ring buffer, plus a motion gate, temporal smoothing, and cooldown logic to reduce false triggers."
-          - "Developed a physics-based acoustic simulator and **124 automated tests** to validate the signal-processing and gesture-detection logic."
-          - "Shipped a Streamlit dashboard with live Doppler spectrograms, guided data collection, background training, and hardware diagnostics that auto-calibrate each device."
+          - "Designed a real-time DSP pipeline (STFT, carrier-band cropping, background subtraction) on a multithreaded audio engine, feeding a custom PyTorch CNN with **96% accuracy** on a held-out session across 4 gestures; 124 automated tests."
 
-      - name: ScarletWatch
-        url: https://github.com/nithin-sai-ega/scarletwatch
-        summary: "Python, FastAPI, SQLite, HTMX, Docker"
+      - name: "WandPoint: iPhone Spatial Air Mouse"
+        url: https://github.com/nithin-sai-ega/WandPoint
+        summary: "Python, PyTorch, ONNX Runtime, OpenCV, WebSockets, JavaScript"
         highlights:
-          - "Built a self-hosted watcher that checks Rutgers' public Schedule of Classes data about once a minute and sends a free push notification, Discord message, or email the moment a closed section opens."
-          - "Designed it to be polite to the server (one request per semester per cycle, a 30-second minimum interval, exponential backoff) and to ignore bad data so a glitch never triggers a false alert."
-          - "Built a FastAPI and HTMX dashboard, a command-line tool, and Docker and systemd packaging, with 182 tests and CI on Python 3.11 to 3.13."
+          - "Built a Windows air mouse that turns an iPhone into a pointer: a Safari page streams motion sensors at 60 Hz over a TLS WebSocket to a Python server that filters the signal and moves the cursor."
+          - "Designed two small PyTorch models (a temporal convolutional network that cleans gyro rates and damps click recoil, and a webcam-fusion network) that fine-tune in the background on the user's own recordings, keeping a new model only if it beats the old one on held-out data; 102 automated tests."
+
+      - name: "ScarletWatch: Course-Opening Alert Service on Azure"
+        url: https://github.com/nithin-sai-ega/scarletwatch
+        summary: "Python, FastAPI, HTMX, SQLite, Docker, Azure, GitHub Actions"
+        highlights:
+          - "Built a service that checks Rutgers' public Schedule of Classes about once a minute and alerts students by push, Discord, or email when a closed section opens, modeling each watch as a state machine; 182 tests."
+          - "Deployed it to Azure Container Apps (Azure Files, secrets, IP-restricted HTTPS) with GitHub Actions CI/CD that tests, pushes images to GHCR, and deploys via OIDC with no stored credentials."
+
+      - name: "NinCompression: File Compressor from Scratch"
+        url: https://github.com/nithin-sai-ega/NinCompression
+        summary: "Python, Huffman Coding, LZ77, React, Vite"
+        highlights:
+          - "Implemented RLE, Huffman, and LZ77 coders in Python without compression libraries, in a CRC-32 checked file format with a CLI and web UI; 65 unit tests."
+
+      - name: "Bias Detector (HackRU 2025, team project)"
+        url: https://github.com/nithin-sai-ega/bias-detector-hackathon-project
+        summary: "Java, Spring Boot, JavaScript, Chrome Extension, Gemini API"
+        highlights:
+          - "Co-built a Chrome extension and Java Spring Boot REST backend that send articles to Google's Gemini API and return a bias label, confidence score, and fake-news likelihood."
 
     Skills:
       - name: Languages
-        keywords: "Python, Java, C++, SQL, HTML/CSS, LaTeX, R"
+        keywords: "Python, Java (object-oriented design), C++, SQL, R, HTML/CSS, LaTeX"
       - name: ML & Data
-        keywords: "PyTorch, scikit-learn, NumPy, SciPy, Pandas, Matplotlib, Plotly, CNNs, Digital Signal Processing"
-      - name: Software & Tools
-        keywords: "Spring Boot, React, Node.js, Streamlit, REST APIs, Git, pytest, VS Code, Postman, PostgreSQL, MySQL"
+        keywords: "PyTorch, scikit-learn, NumPy, SciPy, Pandas, Matplotlib, CNNs, Digital Signal Processing"
+      - name: Backend, Cloud & Tools
+        keywords: "FastAPI, Spring Boot, REST APIs, Docker, Azure, GitHub Actions, Git, pytest, PostgreSQL, SQLite"
 
     Campus Involvement:
       - label: Undergraduate Student Alliance of Computer Science (USACS)

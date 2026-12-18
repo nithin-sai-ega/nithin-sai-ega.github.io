@@ -4,7 +4,8 @@ Source for [nithin-sai-ega.github.io](https://nithin-sai-ega.github.io), built w
 
 ## Updating the site
 
-- **About page:** `_pages/about.md` (add a photo by saving it as `assets/img/prof_pic.jpg` and uncommenting `image:`)
+- **About page:** `_pages/about.md`
+- **Profile photo:** `assets/img/prof_pic.jpg`, a square image (currently 400×400) that the About page crops into a circle. To change it, replace that file and keep the same filename.
 - **Projects:** `_projects/`
 - **CV page:** `_data/cv.yml`
 - **Downloadable resume:** replace `assets/pdf/Nithin_Sai_Ega_Resume.pdf` (keep the same filename)

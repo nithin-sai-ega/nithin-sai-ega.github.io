@@ -25,7 +25,7 @@ latest_posts:
 
 I'm a Computer Science and Data Science undergraduate at **Rutgers University**, with a minor in Mathematics, graduating in May 2027. I like building machine learning and software systems.
 
-My projects include [EchoTouch](/projects/echotouch/), a camera-free gesture-control system that uses a laptop's speaker and microphone as a sonar sensor, and [ScarletWatch](/projects/scarletwatch/), a self-hosted tool that alerts students when a closed Rutgers course section opens. You can find the details on the [projects page](/projects/) and in my [CV](/cv/).
+My projects include [WandPoint](/projects/wandpoint/), which turns an iPhone into an air mouse for a Windows PC, [EchoTouch](/projects/echotouch/), a camera-free gesture-control system that uses a laptop's speaker and microphone as a sonar sensor, and [ScarletWatch](/projects/scarletwatch/), a self-hosted tool that alerts students when a closed Rutgers course section opens. You can find the details on the [projects page](/projects/) and in my [CV](/cv/).
 
 ### Skills
 

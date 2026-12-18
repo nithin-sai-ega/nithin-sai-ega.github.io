@@ -2,7 +2,7 @@
 layout: page
 title: ScarletWatch
 description: Self-hosted alerts when a closed Rutgers course section opens
-importance: 2
+importance: 3
 summary: A self-hosted tool that sends a free phone notification the moment a closed Rutgers course section opens, with a web dashboard and a command-line interface.
 tech:
   - Python

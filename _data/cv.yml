@@ -23,6 +23,14 @@ cv:
           - "**Relevant Coursework:** Design & Analysis of Computer Algorithms, Artificial Intelligence, Deep Learning, Data Structures, Differential Equations"
 
     Projects:
+      - name: "WandPoint: iPhone Spatial Air Mouse"
+        url: https://github.com/nithin-sai-ega/WandPoint
+        summary: "Python, PyTorch, ONNX Runtime, aiohttp/WebSockets, JavaScript"
+        highlights:
+          - "Built a spatial air mouse that turns an iPhone into a pointer for a Windows PC with no app install, streaming motion sensors at 60 Hz from a Safari web page over a TLS-secured WebSocket."
+          - "Trained a PyTorch temporal convolutional network that cleans gyro readings and damps click recoil, cutting angular-rate error from 5.34 to **1.25 °/s** and recoil error from 10.16 to **0.72 °/s**; exported to ONNX for about 0.08 ms inference."
+          - "Added background fine-tuning on everyday use that only swaps in a new model when it beats the current one on held-out data, plus a gesture clutch, 9-point calibration, a live diagnostics HUD, and 102 automated tests."
+
       - name: "EchoTouch: Touchless Gesture Control via Acoustic Doppler"
         url: https://github.com/nithin-sai-ega/EchoTouch
         summary: "Python, PyTorch, NumPy/SciPy, Digital Signal Processing, Streamlit"

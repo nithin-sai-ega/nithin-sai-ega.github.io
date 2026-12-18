@@ -2,7 +2,7 @@
 layout: page
 title: EchoTouch
 description: Touchless gesture control via acoustic Doppler
-importance: 1
+importance: 2
 summary: A camera-free gesture recognition system that turns a laptop's speaker and microphone into a sonar sensor, reaching 96% accuracy across 4 gesture classes.
 tech:
   - Python

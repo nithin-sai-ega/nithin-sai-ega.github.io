@@ -2,7 +2,7 @@
 layout: page
 title: NinCompression
 description: File compressor written from scratch in Python, with RLE, Huffman, and LZ77
-importance: 3
+importance: 4
 summary: A file compressor written from scratch in Python, with RLE, Huffman, and LZ77 coders, a checksummed file format, a command-line tool, and a React web UI.
 tech:
   - Python

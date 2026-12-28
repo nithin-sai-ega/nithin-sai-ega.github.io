@@ -2,7 +2,7 @@
 layout: page
 title: ScarletWatch
 description: Course-opening alert service for Rutgers students, deployed on Azure
-importance: 3
+importance: 4
 summary: A service on Azure that sends a free phone notification the moment a closed Rutgers course section opens, with a web dashboard, a command-line interface, and CI/CD through GitHub Actions.
 tech:
   - Python

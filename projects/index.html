@@ -5,6 +5,30 @@
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.svg?v=bd308188b528e7fa3b8190c24fa684b8"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://nithin-sai-ega.github.io/projects/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
   </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Nithin Sai</span> Ega </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">Projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Projects</h1> <p class="post-description">Selected projects.</p> </header> <article> <style>
+  /* Card colors, separate from the site theme so only this page changes.
+     The theme's own card color matches the page background in light mode. */
+  .project-grid {
+    --project-card-bg: #edf2f7;
+    --project-card-border: #b9c8d6;
+    --project-card-title: #0f2a43;
+    --project-card-text: #46525e;
+    --project-tag-bg: #c9dcef;
+    --project-tag-text: #143a5c;
+    --project-lang-bg: #b9e2d9;
+    --project-lang-text: #0c4a40;
+  }
+
+  html[data-theme="dark"] .project-grid {
+    --project-card-bg: #272e36;
+    --project-card-border: #46525e;
+    --project-card-title: #ffffff;
+    --project-card-text: #aeb8c2;
+    --project-tag-bg: #1f4b73;
+    --project-tag-text: #d6e9fb;
+    --project-lang-bg: #14594e;
+    --project-lang-text: #cdf3ea;
+  }
+
   /* Project cards: fixed-size grid, centered and slightly wider than the text column.
      The width is capped, so large monitors get the same size cards as laptops. */
   .project-grid {
@@ -24,9 +48,9 @@
     flex-direction: column;
     min-height: 340px;
     padding: 1.75rem;
-    border: 1px solid var(--global-divider-color);
+    border: 1px solid var(--project-card-border);
     border-radius: 12px;
-    background-color: var(--global-card-bg-color);
+    background-color: var(--project-card-bg);
     color: var(--global-text-color);
     transition:
       transform 0.15s ease,
@@ -44,13 +68,17 @@
 
   .project-card h2 {
     margin: 0 0 0.75rem;
-    font-size: 1.5rem;
+    color: var(--project-card-title);
+    font-size: 1.45rem;
+    font-weight: 700;
     line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
   .project-card p {
     margin: 0;
-    color: var(--global-text-color-light);
+    color: var(--project-card-text);
+    font-weight: 400;
     line-height: 1.55;
   }
 
@@ -65,12 +93,18 @@
   .project-tag {
     padding: 0.2rem 0.7rem;
     border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--global-theme-color) 45%, transparent);
-    background-color: color-mix(in srgb, var(--global-theme-color) 10%, transparent);
-    color: var(--global-theme-color);
+    background-color: var(--project-tag-bg);
+    color: var(--project-tag-text);
     font-size: 0.8rem;
+    font-weight: 500;
     line-height: 1.5;
     white-space: nowrap;
+  }
+
+  /* Programming languages are teal; every other tag is blue */
+  .project-tag-language {
+    background-color: var(--project-lang-bg);
+    color: var(--project-lang-text);
   }
 
   @media (max-width: 640px) {
@@ -78,7 +112,7 @@
       min-height: 0;
     }
   }
-</style> <div class="project-grid"> <a class="project-card" href="/projects/wandpoint/"> <h2>WandPoint</h2> <p>Turns an iPhone into an air mouse for a Windows PC. Point the phone and the cursor follows, while small PyTorch models filter out hand tremor and click recoil and keep learning from everyday use.</p> <div class="project-tags"> <span class="project-tag">Python</span><span class="project-tag">PyTorch</span><span class="project-tag">ONNX Runtime</span><span class="project-tag">OpenCV</span><span class="project-tag">WebSockets</span><span class="project-tag">JavaScript</span> </div> </a> <a class="project-card" href="/projects/echotouch/"> <h2>EchoTouch</h2> <p>A camera-free gesture recognition system that turns a laptop's speaker and microphone into a sonar sensor, reaching 96% accuracy across 4 gesture classes.</p> <div class="project-tags"> <span class="project-tag">Python</span><span class="project-tag">PyTorch</span><span class="project-tag">NumPy/SciPy</span><span class="project-tag">Digital Signal Processing</span><span class="project-tag">Streamlit</span> </div> </a> <a class="project-card" href="/projects/coursecite/"> <h2>CourseCite</h2> <p>A retrieval-augmented generation (RAG) app that answers Rutgers CS course and degree questions from 56 public pages, links the source of each answer, and says so when the pages don't have one.</p> <div class="project-tags"> <span class="project-tag">Python</span><span class="project-tag">LangGraph</span><span class="project-tag">Chroma</span><span class="project-tag">sentence-transformers</span><span class="project-tag">Claude API</span><span class="project-tag">Streamlit</span> </div> </a> <a class="project-card" href="/projects/scarletwatch/"> <h2>ScarletWatch</h2> <p>A service on Azure that sends a free phone notification the moment a closed Rutgers course section opens, with a web dashboard, a command-line interface, and CI/CD through GitHub Actions.</p> <div class="project-tags"> <span class="project-tag">Python</span><span class="project-tag">FastAPI</span><span class="project-tag">SQLite</span><span class="project-tag">HTMX</span><span class="project-tag">Docker</span><span class="project-tag">Azure</span><span class="project-tag">GitHub Actions</span> </div> </a> <a class="project-card" href="/projects/nincompression/"> <h2>NinCompression</h2> <p>A file compressor written from scratch in Python, with RLE, Huffman, and LZ77 coders, a checksummed file format, a command-line tool, and a React web UI.</p> <div class="project-tags"> <span class="project-tag">Python</span><span class="project-tag">Huffman Coding</span><span class="project-tag">LZ77</span><span class="project-tag">React</span><span class="project-tag">Vite</span> </div> </a> <a class="project-card" href="/projects/bias-detector/"> <h2>Bias Detector</h2> <p>A HackRU 2025 team project. A Chrome extension with a Spring Boot backend that sends a webpage, URL, or pasted text to Google's Gemini model and shows its political-bias direction and fake-news estimate.</p> <div class="project-tags"> <span class="project-tag">Java</span><span class="project-tag">Spring Boot</span><span class="project-tag">JavaScript</span><span class="project-tag">Chrome Extension</span><span class="project-tag">Gemini API</span> </div> </a> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Nithin Sai Ega. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+</style> <div class="project-grid"> <a class="project-card" href="/projects/wandpoint/"> <h2>WandPoint</h2> <p>Turns an iPhone into an air mouse for a Windows PC. Point the phone and the cursor follows, while small PyTorch models filter out hand tremor and click recoil and keep learning from everyday use.</p> <div class="project-tags"> <span class="project-tag project-tag-language">Python</span><span class="project-tag">PyTorch</span><span class="project-tag">ONNX Runtime</span><span class="project-tag">OpenCV</span><span class="project-tag">WebSockets</span><span class="project-tag project-tag-language">JavaScript</span> </div> </a> <a class="project-card" href="/projects/echotouch/"> <h2>EchoTouch</h2> <p>A camera-free gesture recognition system that turns a laptop's speaker and microphone into a sonar sensor, reaching 96% accuracy across 4 gesture classes.</p> <div class="project-tags"> <span class="project-tag project-tag-language">Python</span><span class="project-tag">PyTorch</span><span class="project-tag">NumPy/SciPy</span><span class="project-tag">Digital Signal Processing</span><span class="project-tag">Streamlit</span> </div> </a> <a class="project-card" href="/projects/coursecite/"> <h2>CourseCite</h2> <p>A retrieval-augmented generation (RAG) app that answers Rutgers CS course and degree questions from 56 public pages, links the source of each answer, and says so when the pages don't have one.</p> <div class="project-tags"> <span class="project-tag project-tag-language">Python</span><span class="project-tag">LangGraph</span><span class="project-tag">Chroma</span><span class="project-tag">sentence-transformers</span><span class="project-tag">Claude API</span><span class="project-tag">Streamlit</span> </div> </a> <a class="project-card" href="/projects/scarletwatch/"> <h2>ScarletWatch</h2> <p>A service on Azure that sends a free phone notification the moment a closed Rutgers course section opens, with a web dashboard, a command-line interface, and CI/CD through GitHub Actions.</p> <div class="project-tags"> <span class="project-tag project-tag-language">Python</span><span class="project-tag">FastAPI</span><span class="project-tag">SQLite</span><span class="project-tag">HTMX</span><span class="project-tag">Docker</span><span class="project-tag">Azure</span><span class="project-tag">GitHub Actions</span> </div> </a> <a class="project-card" href="/projects/nincompression/"> <h2>NinCompression</h2> <p>A file compressor written from scratch in Python, with RLE, Huffman, and LZ77 coders, a checksummed file format, a command-line tool, and a React web UI.</p> <div class="project-tags"> <span class="project-tag project-tag-language">Python</span><span class="project-tag">Huffman Coding</span><span class="project-tag">LZ77</span><span class="project-tag">React</span><span class="project-tag">Vite</span> </div> </a> <a class="project-card" href="/projects/bias-detector/"> <h2>Bias Detector</h2> <p>A HackRU 2025 team project. A Chrome extension with a Spring Boot backend that sends a webpage, URL, or pasted text to Google's Gemini model and shows its political-bias direction and fake-news estimate.</p> <div class="project-tags"> <span class="project-tag project-tag-language">Java</span><span class="project-tag">Spring Boot</span><span class="project-tag project-tag-language">JavaScript</span><span class="project-tag">Chrome Extension</span><span class="project-tag">Gemini API</span> </div> </a> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Nithin Sai Ega. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
